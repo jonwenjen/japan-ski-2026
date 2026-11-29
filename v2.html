@@ -436,6 +436,7 @@ nav.jump a[aria-current="true"]{color:var(--ink);font-weight:700}
 nav.jump a[aria-current="true"]::after{transform:scaleX(1)}
 body.solo .solo-show:not(.solo-target)>*:not(.solo-show):not(nav.jump):not(.solo-bar):not(script){display:none!important}
 body.solo .solo-target{margin-top:12px}
+body:not(.solo) #d15{display:none}
 .solo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
 .solo-bar[hidden]{display:none}
 .solo-bar span{font-weight:900;font-size:15px}
@@ -523,7 +524,6 @@ body.solo .solo-target{margin-top:12px}
   <ul>
     <li><a href="#route">10 日路線</a></li>
     <li><a href="#d15">12/15 友人行程</a></li>
-    <li><a href="#days">每日行程</a></li>
     <li><a href="#d18">12/18 下山</a></li>
     <li><a href="#d19">12/19 友人到機場交通</a></li>
     <li><a href="#ideas">行程建議</a></li>
