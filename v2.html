@@ -434,6 +434,11 @@ p,li{text-wrap:pretty}
 /* NAV ACTIVE · STRIP LINKS · CHECK PROGRESS */
 nav.jump a[aria-current="true"]{color:var(--ink);font-weight:700}
 nav.jump a[aria-current="true"]::after{transform:scaleX(1)}
+body.solo .solo-show:not(.solo-target)>*:not(.solo-show):not(nav.jump):not(.solo-bar):not(script){display:none!important}
+body.solo .solo-target{margin-top:12px}
+.solo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.solo-bar[hidden]{display:none}
+.solo-bar span{font-weight:900;font-size:15px}
 .strip li>a{display:grid;gap:2px;color:inherit}
 .strip li:has(>a):hover{background:var(--surface-2)}
 .strip-hint{display:none}
@@ -517,10 +522,10 @@ nav.jump a[aria-current="true"]::after{transform:scaleX(1)}
 <nav class="jump" aria-label="章節">
   <ul>
     <li><a href="#route">10 日路線</a></li>
-    <li><a href="#d15">12/15 作戰板</a></li>
+    <li><a href="#d15">12/15 友人行程</a></li>
     <li><a href="#days">每日行程</a></li>
     <li><a href="#d18">12/18 下山</a></li>
-    <li><a href="#d19">12/19 回 T3</a></li>
+    <li><a href="#d19">12/19 友人到機場交通</a></li>
     <li><a href="#ideas">行程建議</a></li>
     <li><a href="#snow">雪場資訊</a></li>
     <li><a href="#recs">在地清單</a></li>
@@ -532,6 +537,7 @@ nav.jump a[aria-current="true"]::after{transform:scaleX(1)}
   </ul>
 </nav>
 <div class="nextbar" id="nextBar" hidden aria-live="polite"></div>
+<div class="solo-bar" id="soloBar" hidden><span id="soloTitle"></span><a class="btn" href="#route">← 回完整行程</a></div>
 
 <section id="route" style="padding-top:28px">
   <div class="strip" role="region" aria-label="10 日路線" tabindex="0">
@@ -558,7 +564,7 @@ nav.jump a[aria-current="true"]::after{transform:scaleX(1)}
   <div class="sec-head">
     <span class="code">12.15</span>
     <h2>友人 NRT T3 06:35 → 東京漫遊 → 2307：はくたか＋長電特急＋湯田中計程車</h2>
-    <p>選一個早上漫遊的地點，再選上山方式，時間鏈、漫遊可用分鐘數、抵達緩衝和每人分攤都會即時重算。<b>友人定案是 B</b>：東京 14:24 はくたか 567 → 長野 15:54 → 16:46 長電特急 → 湯田中 17:31 → 預約的計程車上山，約 18:30 到 2307，東京可以待到 14 點。Robin 12/15 早上自己先上 2307 滑橫手山，不跟友人同車，分攤人數是 5 人。其他方案留著當備案：D（長電急行到山の駅轉接駁，每人 ¥3,000）最便宜、C 長野站包 Jumbo 直達最不用轉乘。</p>
+    <p>選一個早上漫遊的地點，時間鏈、漫遊可用分鐘數、抵達緩衝和每人分攤都會即時重算。<b>長野 → 2307 用定案 B</b>：東京 14:24 はくたか 567 → 長野 15:54 → 16:46 長電特急 → 湯田中 17:31 → 預約的計程車上山，約 18:30 到 2307，東京可以待到 14 點。Robin 12/15 早上自己先上 2307 滑橫手山，不跟友人同車，分攤人數是 5 人。</p>
   </div>
 
   <div class="plan-pick" id="planPick">
@@ -573,7 +579,7 @@ nav.jump a[aria-current="true"]::after{transform:scaleX(1)}
         <div class="seg" id="roamSeg" role="group" aria-label="晨間漫遊地點"></div>
       </div>
       <div class="ctrl">
-        <span class="label">② 長野 → 2307</span>
+        <span class="label">② 長野 → 2307（定案）</span>
         <div class="seg" id="modeSeg" role="group" aria-label="上山方式"></div>
       </div>
     </div>
@@ -600,14 +606,8 @@ nav.jump a[aria-current="true"]::after{transform:scaleX(1)}
         <p class="note" id="modeNote"></p>
       </aside>
     </div>
-    <div class="compare">
-      <table>
-        <thead><tr><th>方案</th><th>搭乘新幹線（東京）</th><th>抵 2307</th><th>長野後段每人</th><th>取捨</th></tr></thead>
-        <tbody id="cmpBody"></tbody>
-      </table>
-    </div>
   </div>
-  <p class="note" style="margin-top:12px">計算依據：入境＋提領行李箱抓 60 分鐘；T3 → 空港第2ビル站走路 15–20 分鐘（有免費接駁車，約 3 分鐘）。新幹線時刻依 JR 東日本 2026 年時刻表：B、C 用的<b>はくたか 567（東京 14:24 → 長野 15:54）已查證</b>；A 用的はくたか 561、かがやき 509 查不到確切時刻；D 用的東京 12:24 → 長野 13:53 取自長電時刻表的接駁欄，車次待查。上野站比東京站晚約 6 分鐘發車。N'EX 已修正為 4 號 08:15 → 東京 09:20（第一版寫 08:05，沒有這班）。長電急行巴士已對照 26–27 冬季時刻（10/26 速報，12/5 起），各站乘車處與號碼見<a href="#busstops">巴士乘車處</a>。戶隱的アルピコ 70 號與觀光特急也已對照 26–27 冬季時刻（11/5 公布）。Jumbo 車資是用長電ハイヤー 2023 年跳表費率（起跳 ¥910／1.19 km，之後每 138 m ¥100）推算，湯田中→ほたる溫泉約 24 km，長野站→ほたる溫泉約 54 km，另加雪路與高速費；9 人座 Jumbo 的費率通常比一般車高，實際可能超出這個區間，<b>一定要先請計程車行報價</b>。行李全程手提：每人 1 個行李箱＋1 個背包，Gransta 寄物每件 ¥2,000（行李箱 5 件，每人約 ¥2,000），未列入上面的分攤；雪板在雪場租，不用帶。</p>
+  <p class="note" style="margin-top:12px">計算依據：入境＋提領行李箱抓 60 分鐘；T3 → 空港第2ビル站走路 15–20 分鐘（有免費接駁車，約 3 分鐘）。新幹線時刻依 JR 東日本 2026 年時刻表：<b>はくたか 567（東京 14:24 → 長野 15:54）已查證</b>，上野站比東京站晚約 6 分鐘發車。N'EX 已修正為 4 號 08:15 → 東京 09:20（第一版寫 08:05，沒有這班）。長電急行巴士已對照 26–27 冬季時刻（10/26 速報，12/5 起），各站乘車處與號碼見<a href="#busstops">巴士乘車處</a>。戶隱的アルピコ 70 號與觀光特急也已對照 26–27 冬季時刻（11/5 公布）。湯田中 → ほたる溫泉的計程車資是用長電ハイヤー 2023 年跳表費率（起跳 ¥910／1.19 km，之後每 138 m ¥100）推算，約 24 km，另加雪路費；9 人座 Jumbo 的費率通常比一般車高，實際可能超出這個區間，<b>一定要先請計程車行報價</b>。行李全程手提：每人 1 個行李箱＋1 個背包，Gransta 寄物每件 ¥2,000（行李箱 5 件，每人約 ¥2,000），未列入上面的分攤；雪板在雪場租，不用帶。</p>
 </section>
 
 <section id="days">
@@ -708,7 +708,7 @@ nav.jump a[aria-current="true"]::after{transform:scaleX(1)}
           </div>
         </div>
         <div class="opt">
-          <div class="optcard"><span class="label">友人怎麼來</span>照 <a href="#d15">12/15 作戰板</a>的定案 B：成田 T3 06:35 落地 → 東京漫遊到 14 點 → <b>はくたか 567 東京 14:24 → 長野 15:54</b> → 走到地下的長電長野站 → <b>16:46 長電特急 → 湯田中 17:31</b> → 預約的計程車上山 → <b>約 18:30 到 2307</b>。計程車先跟長電ハイヤー（0269-33-3161）訂 17:31 湯田中站前、5 人＋5 個行李箱（9 人座 Jumbo 1 台或一般車 2 台）。</div>
+          <div class="optcard"><span class="label">友人怎麼來</span>照 <a href="#d15">12/15 友人行程</a>的定案 B：成田 T3 06:35 落地 → 東京漫遊到 14 點 → <b>はくたか 567 東京 14:24 → 長野 15:54</b> → 走到地下的長電長野站 → <b>16:46 長電特急 → 湯田中 17:31</b> → 預約的計程車上山 → <b>約 18:30 到 2307</b>。計程車先跟長電ハイヤー（0269-33-3161）訂 17:31 湯田中站前、5 人＋5 個行李箱（9 人座 Jumbo 1 台或一般車 2 台）。</div>
         </div>
         <ul style="margin-top:12px">
           <li><span class="t">行李</span><span><b>全程手提，不寄送</b>：每人 1 個行李箱＋1 個背包（見<a href="#pack">行李清單</a>），雪板在志賀租。東京漫遊時 5 個行李箱寄 Gransta（每件 ¥2,000）或大型置物櫃；長電特急的行李箱放在車廂座位旁，湯田中轉計程車時放後車廂。</span></li>
@@ -918,6 +918,19 @@ nav.jump a[aria-current="true"]::after{transform:scaleX(1)}
     <li><b>出境：托運前先刷護照</b><span>到機場的免稅手續自助機刷護照，綠燈就完成；紅燈要給海關看商品，所以要托運的東西先別交出去。</span></li>
     <li><b>入帳：業者確認後退款</b><span>店家或業者收到海關確認資料才退款。信用卡大約 1–2 週，銀行匯款大約 2–4 週，依業者而定。</span></li>
   </ol>
+
+  <div class="opt" style="margin-top:14px"><div class="optcard w"><span class="label">注意事項 · 新制上路一個月的實際問題（2026/11）</span><b>出發前照這幾點準備，退稅比較不會卡住</b>
+    <ul class="how">
+      <li><b>機台和系統會出錯</b>：有旅客回報機場的現金退稅機（Cash JAPAN）操作失敗、Yodobashi 退稅中心機台沒連線，只能改人工、排隊半小時以上；中部空港開始第二天也有很多人在機台前不知所措。→ <b>要退稅的那天提早 1–1.5 小時到機場</b>，先處理退稅再去報到。</li>
+      <li><b>每家店用的退稅平台不一樣</b>：買完常要掃 QR 進不同 App 或網頁登錄，有人一趟要註冊 3–5 個帳號。→ 集中在同一家大型百貨或家電店買到同店同日未稅 ¥5,000 以上，零碎小額乾脆不退；買完<b>當場在店裡把登錄做完</b>，帳號和收據拍照留存到入帳為止。</li>
+      <li><b>退款會縮水</b>：業者手續費依店不同，有網友回報被扣到退稅額的約兩成；機場領現金多扣未稅價約 1%。→ 用上面的試算先算實拿多少再決定要不要辦。</li>
+      <li><b>退信用卡可能失敗</b>：有人選退回信用卡，最後系統退不成，只能改領現金。→ 帶一張備用信用卡；機場領現金的機台只有 8 個主要機場有（成田有），當備案。信用卡入帳大約 1 週到數週。</li>
+      <li><b>一定要在托運前完成海關確認</b>：自助機亮紅燈要給海關看實品，東西已經托運就退不到；有報導提醒一張收據裡少一件，整張都可能退不到。→ 免稅品放手提，或確認綠燈後再托運。</li>
+      <li><b>手續中途放棄就不算</b>：趕登機中斷海關確認，那筆不會退。友人 12/19 在 T3 起飛前最好 20:00 前到，留足時間；Robin 12/20 T1 也一樣。</li>
+      <li><b>可以先在網路上做</b>：成田、羽田等 7 個機場支援 Visit Japan Web 的線上海關確認，出發前先登錄護照，現場只刷護照。</li>
+    </ul>
+    <small>來源：<a href="https://news.tvbs.com.tw/life/4045612" target="_blank" rel="noopener">TVBS</a>、<a href="https://www.chinatimes.com/realtimenews/20261104001481-260405" target="_blank" rel="noopener">中時</a>、<a href="https://news.web.nhk/newsweb/na/nd-20261102de69666" target="_blank" rel="noopener">NHK 中部空港</a>、<a href="https://www.narita-airport.jp/ja/news/refund/" target="_blank" rel="noopener">成田空港 新免稅制度</a>、<a href="https://www.customs.go.jp/kaigairyoko/taxrefund/jpn.htm" target="_blank" rel="noopener">税関</a>。多半是個別旅客經驗，不代表每個機場都這樣。</small>
+  </div></div>
 
   <div class="board" id="taxCalc">
     <div class="board-body">
@@ -1297,26 +1310,10 @@ const ROAM={
     backTxt:'取行李 → 京成成田搭特急到京成上野約 75 分鐘 → 轉乘新幹線'}
 };
 const MODE={
-  A:{name:'A 長電急行巴士',sub:'¥3,000／人 · 直達但東京最短',tag:'',train:'はくたか 561',tokyo:'11:24',nagano:'12:49',
-    last:[['12:49','抵 長野','從新幹線月台走到東口巴士站約 8 分鐘'],['13:10','長電急行 Ex22 → ほたる溫泉','<a class="bs" href="#busstops">上車｜長野駅東口 ㉓番</a>26–27 冬季（12/5 起）每天只有這一班直達 · 約 1 小時 33 分'],['14:43','ほたる溫泉（K26）下車 → 走到 2307','']],
-    arrive:'14:50',fare:null,rail:3000,
-    note:'轉乘只有 21 分鐘，班次一延誤就趕不上直達車；下一班 13:20 只到山の駅（14:38），要照 D 的方式轉免費接駁上ほたる。要在東京多留的話 A 不適合：必須搭 11:24 的新幹線，漫遊時間最短。改搭かがやき 509（10:22 → 11:41）比較穩，但漫遊時間會更少。Robin 這時還在戶隱，選 A 的話 Robin 要自己上山。'},
   B:{name:'B 長電特急＋湯田中計程車',sub:'友人定案 · 18:30 到',tag:'定案',train:'はくたか 567',tokyo:'14:24',nagano:'15:54',
     last:[['15:54','抵 長野','走到地下的長電長野站約 5 分鐘，候車約 45 分'],['16:46','長電特急 → 湯田中','<a class="bs" href="#busstops">上車｜長野電鉄長野駅（JR 長野站地下）</a>17:31 到 · ¥1,660＋特急券 ¥100'],['17:40','計程車 湯田中 → ほたる溫泉（2307）','<a class="bs" href="#busstops">上車｜湯田中駅前</a>先預約，9 人座 Jumbo 計程車 1 台（或一般車 2 台）在站前等 · 約 24 km · 雪路約 50 分鐘']],
     arrive:'18:30',fare:[18000,21000],rail:1760,
     note:'友人定案：はくたか 567（東京 14:24 → 長野 15:54）→ 長電特急 16:46 → 湯田中 17:31（長野電鉄長野駅時刻表，平日・休日共通）→ 計程車上山，約 18:30 到 2307。東京可以待到 14 點。計程車先跟長電ハイヤー（0269-33-3161）預約 17:31 湯田中站前、5 人＋5 個行李箱：9 人座 Jumbo 一台通常放得下，一般車要兩台。16:12 那班長電是往信州中野、不接湯田中，別搭。新幹線延誤超過 45 分鐘就趕不上 16:46 特急，在長野站改叫計程車直達（約 90 分鐘），或搭下一班長電再轉計程車。車資是用長電ハイヤー跳表費率推算，以車行報價為準。'},
-  C:{name:'C 長野站 Jumbo 直達',sub:'門到門 · 零轉乘',tag:'',train:'はくたか 567',tokyo:'14:24',nagano:'15:54',
-    last:[['15:54','抵 長野','在東口與預約的 Jumbo 會合（Robin 選戶隱的話也在這裡會合）'],['16:10','Jumbo → 2307','<a class="bs" href="#busstops">上車｜長野駅東口</a>約 54 km · 信州中野 IC 經 R292 · 雪路抓 90 分鐘']],
-    arrive:'17:40',fare:[40000,46000],rail:0,
-    note:'東京可以待到 14 點，仍有約 80 分鐘緩衝。行李一次上車、零轉乘。代價是 16:30 左右日落，R292 上山大半是夜間雪路：一定要指定 4WD＋雪胎、熟悉志賀路線的司機（長電ハイヤー或長野市內車行）。不建議再往後延：晚一班到長野的話抵達約 18:30 以後，緩衝不到 30 分鐘。'},
-  D:{name:'D 急行＋山の駅轉接駁',sub:'¥3,000／人 · 最便宜',tag:'RECOMMENDED',train:'北陸新幹線',tokyo:'12:24',nagano:'13:53',
-    last:[['13:53','抵 長野','從新幹線月台走到東口巴士站約 8 分鐘，Robin 選戶隱的話在這裡會合，排 14:30 的急行'],['14:30','長電急行 Ex23 → 志賀高原山の駅','<a class="bs" href="#busstops">上車｜長野駅東口 ㉓番</a>15:48 到 · ¥3,000（跟直達ほたる同價）· 不能預約，行李箱放車腹'],['15:48','山の駅轉スキーシャトル → ほたる溫泉','<a class="bs" href="#busstops">上車｜山の駅 ②番（K 線）</a>山の駅是總站；志賀高原內接駁 8:00–17:00 免費，車程約 13 分，等車時間看冬季時刻（12 月公布）']],
-    arrive:'16:30',fare:null,rail:3000,
-    note:'長電官網寫明：往ほたる溫泉可以在總站山の駅轉スキーシャトル，只付到山の駅的車資；但可能要等車、要站，客滿時上不了車。東京 12:24 → 長野 13:53 是長電時刻表上接 14:30 班的新幹線（車次待查）。14:30 班 15:48 到，離接駁收班 17:00 還有約 1 小時；誤點太多或沒車就在山の駅叫計程車（長電ハイヤー 0269-33-3161）。A 的 13:10 沒搭上，也可以改搭 13:20 到山の駅（14:38）這樣轉；17:05 那班 18:23 才到，已經沒有接駁。Robin 12/15 早上已先上 2307，不用會合。'},
-  E:{name:'E 長電＋路線巴士',sub:'湯田中轉巴士 · 約 ¥2,900',tag:'',train:'北陸新幹線',tokyo:'12:24',nagano:'13:53',
-    last:[['13:53','抵 長野','走到地下的長野電鉄長野站約 5 分鐘'],['14:15','長野電鉄 → 湯田中','<a class="bs" href="#busstops">上車｜長野電鉄長野駅（JR 長野站地下）</a>特急約 45 分（¥1,660＋特急券 ¥100）或普通約 70 分；搭 15:10 前到湯田中的班次，2026 時刻待查'],['15:20','長電路線巴士【S】湯田中 → 志賀高原山の駅','<a class="bs" href="#busstops">上車｜湯田中駅前（S 線）</a>15:51 到 · ¥1,100 · 現行時刻（冬季 12 月公布）'],['15:55','山の駅轉スキーシャトル → ほたる溫泉','<a class="bs" href="#busstops">上車｜山の駅 ②番（K 線）</a>志賀高原內接駁 8:00–17:00 免費，約 13 分']],
-    arrive:'16:20',fare:null,rail:2860,
-    note:'急行巴士客滿或沒趕上 14:30 時的備案，也可以當主方案。長野電鉄長野站在 JR 長野站地下，特急要另買特急券 ¥100（搭普通車每人 ¥2,760）。湯田中 → 山の駅是長電路線巴士【S】奥志賀高原線，現行時刻 12:30、14:10、15:20、16:30 發，約 31 分到山の駅，冬季時刻 12 月公布；到山の駅後轉免費接駁。運賃表上湯田中直接到ほたる溫泉是 ¥1,450，冬季免費接駁區段要是不算，就照這個價（每人約 ¥3,200）。要轉乘三次，6 個行李箱得自己搬上電車和路線巴士。Robin 12/15 早上已先上 2307。'}
 };
 let st={roam:'tokyo',mode:'B',frac:.5,pax:5,dv:3};
 try{const s=JSON.parse(localStorage.getItem('c2307')||'null');if(s&&ROAM[s.roam]&&MODE[s.mode]){if(s.dv!==3){s.mode='B';s.pax=5;s.dv=3}st=Object.assign(st,s)}}catch(e){}
@@ -1368,21 +1365,10 @@ function render(){
   if(st.mode==='D'){rows.push(['急行巴士 → 山の駅',yen(3000)]);rows.push(['山の駅 → ほたる 接駁','免費'])}
   if(st.mode==='E'){rows.push(['長野電鉄（特急）',yen(1760)]);rows.push(['路線巴士 湯田中 → 山の駅',yen(1100)]);rows.push(['山の駅 → ほたる 接駁','免費'])}
   rows.push(['長野後段 每人',yen(pp),'sum']);
-  if(st.mode==='D'||st.mode==='E'){
-    const fC=MODE.C.fare[0]+(MODE.C.fare[1]-MODE.C.fare[0])*st.frac,d=fC/pax-m.rail;
-    rows.push(['比 C 每人省',yen(d)]);
-    rows.push(['比 C 總額省',yen(d*pax)]);
-  }
-  if(st.mode==='B'||st.mode==='C'){
-    const fB=MODE.B.fare[0]+(MODE.B.fare[1]-MODE.B.fare[0])*st.frac, fC=MODE.C.fare[0]+(MODE.C.fare[1]-MODE.C.fare[0])*st.frac;
-    const d=(fC/pax)-(1760+fB/pax);
-    rows.push(['C 比 B 每人多',yen(d)]);
-    rows.push(['C 比 B 總額多',yen(d*pax)]);
-  }
   document.getElementById('costKv').innerHTML=rows.map(x=>`<dt class="${x[2]||''}">${x[0]}</dt><dd class="${x[2]||''}">${x[1]}</dd>`).join('');
   document.getElementById('modeNote').textContent=m.note;
   // compare
-  document.getElementById('cmpBody').innerHTML=Object.entries(MODE).map(([k,v])=>{
+  if(document.getElementById('cmpBody'))document.getElementById('cmpBody').innerHTML=Object.entries(MODE).map(([k,v])=>{
     const f=v.fare?v.fare[0]+(v.fare[1]-v.fare[0])*st.frac:0, p=(v.rail||0)+f/pax;
     const ww=roamWindow(r,v);
     const trade={A:'最便宜，但東京只能逛到 11 點前，13:10 直達巴士轉乘最容易斷，Robin 也跟不上',B:'中價，東京時間和 C 一樣；湯田中轉乘、行李箱上下車兩次，緩衝 30 分',C:'最貴，零轉乘、緩衝最大；上山是夜路，要指定 4WD 雪胎',D:'最便宜（和 A 同價），東京比 A 多 1 小時、白天上山；山の駅要等接駁、可能客滿；Robin 選戶隱要提早下山',E:'和 D 差不多便宜、不靠急行巴士；但要轉乘三次，帶行李箱上電車和路線巴士，長電和冬季巴士時刻都待查'}[k];
@@ -3104,6 +3090,27 @@ document.querySelectorAll('.emg a[href^="tel:"]').forEach(a=>{
   prog();
 })();
 
+/* ---------- 導覽按「12/15 友人行程」「12/19 友人到機場交通」：只顯示那一段 ---------- */
+(function(){
+  const SOLO={d15:'12/15 友人行程',d19:'12/19 友人到機場交通'};
+  const bar=document.getElementById('soloBar'),ttl=document.getElementById('soloTitle');
+  function apply(first){
+    const id=location.hash.slice(1),on=!!SOLO[id];
+    document.querySelectorAll('.solo-show,.solo-target').forEach(e=>e.classList.remove('solo-show','solo-target'));
+    document.body.classList.toggle('solo',on);
+    bar.hidden=!on;
+    if(on){
+      const el=document.getElementById(id);el.classList.add('solo-target');
+      for(let e=el;e&&e!==document.body;e=e.parentElement)e.classList.add('solo-show');
+      ttl.textContent=SOLO[id];
+      window.scrollTo(0,0);
+    }else if(!first&&id){const el=document.getElementById(id);if(el)el.scrollIntoView()}
+    window.dispatchEvent(new Event('resize'));
+  }
+  window.addEventListener('hashchange',()=>apply(false));
+  apply(true);
+})();
+
 /* ---------- 章節導覽：標出目前位置 ---------- */
 (function(){
   const links=[...document.querySelectorAll('nav.jump a')];
@@ -3114,7 +3121,7 @@ document.querySelectorAll('.emg a[href^="tel:"]').forEach(a=>{
     tmr=0;
     const y=(document.querySelector('nav.jump').offsetHeight||0)+24;
     let hit=null;
-    secs.forEach(s=>{if(s.getBoundingClientRect().top<=y)hit=s});
+    secs.forEach(s=>{if(s.offsetParent&&s.getBoundingClientRect().top<=y)hit=s});
     if(hit===cur)return;cur=hit;
     links.forEach(a=>{
       const on=!!hit&&a.getAttribute('href')==='#'+hit.id;
